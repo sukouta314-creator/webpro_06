@@ -1,8 +1,10 @@
+"use strict";
 const express = require("express");
 const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
+app.use(express.urlencoded({ extended: true }));  // リクエストボディ(req.body)を使うために必要
 
 
 
@@ -54,37 +56,70 @@ let station2 = [
   { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
 ];
 
-// 一覧表示
+// ===== 第10回：keiyo2 の CRUD =====
+// URLの :number は station2 の配列番号（0始まり）。表示用の id とは別物。
+// ※ "/keiyo2/create" は "/keiyo2/:number" より先に書くこと（逆だと create が number と解釈される）
+
+// 配列番号のチェック（本来はもっと厳重に行う）
+function findStation(numberStr) {
+  const n = Number(numberStr);
+  if (!Number.isInteger(n) || n < 0 || n >= station2.length) return null;
+  return n;
+}
+
+// 一覧 (Read)
 app.get("/keiyo2", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
   res.render('keiyo2', { data: station2 });
 });
 
-// 駅の追加（やってみよう(3)）：項目が増えている点に注意
-// 例：/keiyo2_add?id=8&code=JE19&name=蘇我駅&change=xxx&passengers=100&distance=50
-app.get("/keiyo2_add", (req, res) => {
-  const id = Number(req.query.id);
-  const code = req.query.code;
-  const name = req.query.name;
-  const change = req.query.change || "";
-  const passengers = Number(req.query.passengers);
-  const distance = Number(req.query.distance);
-  station2.push( { id, code, name, change, passengers, distance } );
-  res.redirect('/keiyo2');   // 追加後は一覧へ
+// 新規登録フォーム (Create)
+app.get("/keiyo2/create", (req, res) => {
+  res.redirect('/public/keiyo2_new.html');
 });
 
-// 詳細表示（URLの :number は station2 の配列番号）
+// 新規登録処理 (Create)
+app.post("/keiyo2", (req, res) => {
+  const id = station2.length > 0 ? Math.max(...station2.map(s => s.id)) + 1 : 1;  // 削除後も重複しない
+  station2.push({
+    id: id,
+    code: req.body.code,
+    name: req.body.name,
+    change: req.body.change || "",
+    passengers: Number(req.body.passengers),
+    distance: Number(req.body.distance)
+  });
+  console.log(station2);
+  res.redirect('/keiyo2');
+});
+
+// 編集フォーム (Update)
+app.get("/keiyo2/edit/:number", (req, res) => {
+  const n = findStation(req.params.number);
+  if (n === null) return res.status(404).send('該当する駅がありません');
+  res.render('keiyo2_edit', { number: n, data: station2[n] });
+});
+
+// 更新処理 (Update)
+app.post("/keiyo2/update/:number", (req, res) => {
+  const n = findStation(req.params.number);
+  if (n === null) return res.status(404).send('該当する駅がありません');
+  station2[n].code = req.body.code;
+  station2[n].name = req.body.name;
+  station2[n].change = req.body.change || "";
+  station2[n].passengers = Number(req.body.passengers);
+  station2[n].distance = Number(req.body.distance);
+  console.log(station2);
+  res.redirect('/keiyo2');
+});
+
+// 詳細表示 (Read)
 app.get("/keiyo2/:number", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
-  const number = Number(req.params.number);
-  const detail = station2[ number ];
-  if( detail === undefined ) {
-    return res.status(404).send( '該当する駅がありません' );
-  }
-  res.render('keiyo2_detail', { data: detail } );
+  const n = findStation(req.params.number);
+  if (n === null) return res.status(404).send('該当する駅がありません');
+  res.render('keiyo2_detail', { number: n, data: station2[n] });
 });
 
-// やってみよう(2)(3)：駅以外のデータ（本）の一覧表示と追加
+// ===== 本（book）の CRUD：keiyo2 と同じリソース名・ページ遷移に統一 =====
 let book = [
   { id:1, title:"無職転生", author:"理不尽な孫の手" },
   { id:2, title:"転生したらスライムだった件", author:"伏瀬＆みっつばー" },
@@ -106,16 +141,50 @@ let book = [
   { id:18, title:"盾の勇者の成り上がり", author:"アネコユサギ" },
 ];
 
+function findBook(numberStr) {
+  const n = Number(numberStr);
+  if (!Number.isInteger(n) || n < 0 || n >= book.length) return null;
+  return n;
+}
+
+// 一覧 (Read)
 app.get("/book", (req, res) => {
   res.render('book', { data: book });
 });
 
-app.get("/book_add", (req, res) => {
-  let id = Number(req.query.id);
-  let title = req.query.title
-  let author = req.query.author;
-  book.push( { id: id, title: title, author: author } );
-  res.redirect('/book');   // 追加後は一覧を表示（/book に転送）
+// 新規登録フォーム (Create)
+app.get("/book/create", (req, res) => {
+  res.redirect('/public/book_new.html');
+});
+
+// 新規登録処理 (Create)
+app.post("/book", (req, res) => {
+  const id = book.length > 0 ? Math.max(...book.map(b => b.id)) + 1 : 1;
+  book.push({ id: id, title: req.body.title, author: req.body.author });
+  res.redirect('/book');
+});
+
+// 編集フォーム (Update)
+app.get("/book/edit/:number", (req, res) => {
+  const n = findBook(req.params.number);
+  if (n === null) return res.status(404).send('該当する本がありません');
+  res.render('book_edit', { number: n, data: book[n] });
+});
+
+// 更新処理 (Update)
+app.post("/book/update/:number", (req, res) => {
+  const n = findBook(req.params.number);
+  if (n === null) return res.status(404).send('該当する本がありません');
+  book[n].title = req.body.title;
+  book[n].author = req.body.author;
+  res.redirect('/book');
+});
+
+// 詳細表示 (Read)
+app.get("/book/:number", (req, res) => {
+  const n = findBook(req.params.number);
+  if (n === null) return res.status(404).send('該当する本がありません');
+  res.render('book_detail', { number: n, data: book[n] });
 });
 
 app.get("/icon", (req, res) => {

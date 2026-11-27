@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>本を追加する</title>
+</head>
+<body>
+  <h2>本を追加する</h2>
+  <form action="/book" method="POST">
+    <p><label>タイトル <input type="text" name="title" required></label></p>
+    <p><label>著者 <input type="text" name="author" required></label></p>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/book">本の一覧に戻る</a>
+</body>
+</html>

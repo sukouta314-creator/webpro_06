@@ -1,5 +1,5 @@
-<!Doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="ja">
 <head>
   <meta charset="utf-8">
   <title><%= data.name %></title>
@@ -15,6 +15,9 @@
     <tr><td>乗降客数（1日）</td><td><%= data.passengers %></td></tr>
     <tr><td>東京駅からの距離</td><td><%= data.distance %> km</td></tr>
   </table>
-  <a href="/keiyo2">駅一覧に戻る</a>
+  <p>
+    <a href="/keiyo2/edit/<%= number %>">編集</a>
+    <a href="/keiyo2">駅一覧に戻る</a>
+  </p>
 </body>
 </html>

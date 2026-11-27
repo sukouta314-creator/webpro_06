@@ -8,14 +8,14 @@
   <h2>本の一覧</h2>
   <table border="1">
     <tr><th>ID</th><th>タイトル</th><th>著者</th></tr>
-    <% for( let row of data ) { %>
+    <% data.forEach(function(row, number) { %>
       <tr>
         <td><%= row.id %></td>
-        <td><%= row.title %></td>
+        <td><a href="/book/<%= number %>"><%= row.title %></a></td>
         <td><%= row.author %></td>
       </tr>
-    <% } %>
+    <% }); %>
   </table>
-  <p><a href="/public/book_add.html">本を追加する</a></p>
+  <p><a href="/book/create">追加</a></p>
 </body>
 </html>
