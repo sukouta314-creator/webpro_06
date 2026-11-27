@@ -92,6 +92,14 @@ app.post("/keiyo2", (req, res) => {
   res.redirect('/keiyo2');
 });
 
+// 削除処理 (Delete)  ※詳細ページ・一覧ページの「削除」リンクから呼ばれる
+app.get("/keiyo2/delete/:number", (req, res) => {
+  const n = findStation(req.params.number);
+  if (n === null) return res.status(404).send('該当する駅がありません');
+  station2.splice(n, 1);
+  res.redirect('/keiyo2');
+});
+
 // 編集フォーム (Update)
 app.get("/keiyo2/edit/:number", (req, res) => {
   const n = findStation(req.params.number);
@@ -134,7 +142,7 @@ let book = [
   { id:11, title:"くま クマ 熊 ベアー", author:"くまなの" },
   { id:12, title:"陰の実力者になりたくて！", author:"逢沢大介" },
   { id:13, title:"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…", author:"山口悟" },
-  { id:14, title:"ありふれた職業で世界最強", author:"山口悟" },
+  { id:14, title:"ありふれた職業で世界最強", author:"白米良" },
   { id:15, title:"ダンジョンに出会いを求めるのは間違っているだろうか", author:"大森藤ノ" },
   { id:16, title:"この勇者が俺TUEEEくせに慎重すぎる", author:"土日月" },
   { id:17, title:"転生した大聖女は、聖女であることをひた隠す", author:"十夜" },
@@ -161,6 +169,14 @@ app.get("/book/create", (req, res) => {
 app.post("/book", (req, res) => {
   const id = book.length > 0 ? Math.max(...book.map(b => b.id)) + 1 : 1;
   book.push({ id: id, title: req.body.title, author: req.body.author });
+  res.redirect('/book');
+});
+
+// 削除処理 (Delete)
+app.get("/book/delete/:number", (req, res) => {
+  const n = findBook(req.params.number);
+  if (n === null) return res.status(404).send('該当する本がありません');
+  book.splice(n, 1);
   res.redirect('/book');
 });
 

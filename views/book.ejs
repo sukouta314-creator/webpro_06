@@ -7,12 +7,13 @@
 <body>
   <h2>本の一覧</h2>
   <table border="1">
-    <tr><th>ID</th><th>タイトル</th><th>著者</th></tr>
+    <tr><th>ID</th><th>タイトル</th><th>著者</th><th>操作</th></tr>
     <% data.forEach(function(row, number) { %>
       <tr>
         <td><%= row.id %></td>
         <td><a href="/book/<%= number %>"><%= row.title %></a></td>
         <td><%= row.author %></td>
+        <td><a href="/book/delete/<%= number %>" onclick="return confirm('削除しますか？');">削除</a></td>
       </tr>
     <% }); %>
   </table>

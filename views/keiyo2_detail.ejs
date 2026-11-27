@@ -17,6 +17,7 @@
   </table>
   <p>
     <a href="/keiyo2/edit/<%= number %>">編集</a>
+    <a href="/keiyo2/delete/<%= number %>" onclick="return confirm('<%= data.name %>を削除しますか？');">削除</a>
     <a href="/keiyo2">駅一覧に戻る</a>
   </p>
 </body>
