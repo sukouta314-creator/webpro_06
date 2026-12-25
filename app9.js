@@ -6,7 +6,7 @@ app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
 app.use(express.urlencoded({ extended: true }));  // リクエストボディ(req.body)を使うために必要
 
-// ===== 本（book）の CRUD（第10回） =====
+// ===== 本（book）の CRUD =====
 // URLの :number は配列番号（0始まり）。表示用の id とは別物。
 // ※ "/book/create" は "/book/:number" より先に書くこと（逆だと create が number と解釈される）
 let book = [
@@ -30,8 +30,8 @@ let book = [
   { id:18, title:"盾の勇者の成り上がり", author:"アネコユサギ", circulation:550000 },
 ];
 
-// 発行部数のチェック（0以上の整数のみ）。不正なら null
-function parseCirculation(str) {
+// 0以上の整数のチェック（発行部数・再生回数用）。不正なら null
+function parseCount(str) {
   if (typeof str !== "string" || !/^\d+$/.test(str.trim())) return null;
   return Number(str.trim());
 }
@@ -55,7 +55,7 @@ app.get("/book/create", (req, res) => {
 // 新規登録処理 (Create)
 app.post("/book", (req, res) => {
   const id = book.length > 0 ? Math.max(...book.map(b => b.id)) + 1 : 1;
-  const circulation = parseCirculation(req.body.circulation);
+  const circulation = parseCount(req.body.circulation);
   if (circulation === null) return res.status(400).send('発行部数は0以上の整数で入力してください');
   book.push({ id: id, title: req.body.title, author: req.body.author, circulation: circulation });
   res.redirect('/book');
@@ -80,7 +80,7 @@ app.get("/book/edit/:number", (req, res) => {
 app.post("/book/update/:number", (req, res) => {
   const n = findBook(req.params.number);
   if (n === null) return res.status(404).send('該当する本がありません');
-  const circulation = parseCirculation(req.body.circulation);
+  const circulation = parseCount(req.body.circulation);
   if (circulation === null) return res.status(400).send('発行部数は0以上の整数で入力してください');
   book[n].title = req.body.title;
   book[n].author = req.body.author;
@@ -93,6 +93,73 @@ app.get("/book/:number", (req, res) => {
   const n = findBook(req.params.number);
   if (n === null) return res.status(404).send('該当する本がありません');
   res.render('book_detail', { number: n, data: book[n] });
+});
+
+// ===== 歌（songs）の CRUD：book と同じリソース名・ページ遷移 =====
+// title=曲名, composer=作曲者, plays=再生回数（サンプルの値）
+let songs = [
+  { id:1, title:"メルト", composer:"ryo", plays:5000000 },
+  { id:2, title:"unravel", composer:"出羽良彰", plays:3000000 },
+  { id:3, title:"Sugar", composer:"Adam Levine", plays:4000000 },
+];
+
+function findSong(numberStr) {
+  const n = Number(numberStr);
+  if (!Number.isInteger(n) || n < 0 || n >= songs.length) return null;
+  return n;
+}
+
+// 一覧 (Read)
+app.get("/songs", (req, res) => {
+  res.render('songs', { data: songs });
+});
+
+// 新規登録フォーム (Create)
+app.get("/songs/create", (req, res) => {
+  res.redirect('/public/songs_new.html');
+});
+
+// 新規登録処理 (Create)
+app.post("/songs", (req, res) => {
+  const id = songs.length > 0 ? Math.max(...songs.map(s => s.id)) + 1 : 1;
+  const plays = parseCount(req.body.plays);
+  if (plays === null) return res.status(400).send('再生回数は0以上の整数で入力してください');
+  songs.push({ id: id, title: req.body.title, composer: req.body.composer, plays: plays });
+  res.redirect('/songs');
+});
+
+// 削除処理 (Delete)
+app.get("/songs/delete/:number", (req, res) => {
+  const n = findSong(req.params.number);
+  if (n === null) return res.status(404).send('該当する曲がありません');
+  songs.splice(n, 1);
+  res.redirect('/songs');
+});
+
+// 編集フォーム (Update)
+app.get("/songs/edit/:number", (req, res) => {
+  const n = findSong(req.params.number);
+  if (n === null) return res.status(404).send('該当する曲がありません');
+  res.render('songs_edit', { number: n, data: songs[n] });
+});
+
+// 更新処理 (Update)
+app.post("/songs/update/:number", (req, res) => {
+  const n = findSong(req.params.number);
+  if (n === null) return res.status(404).send('該当する曲がありません');
+  const plays = parseCount(req.body.plays);
+  if (plays === null) return res.status(400).send('再生回数は0以上の整数で入力してください');
+  songs[n].title = req.body.title;
+  songs[n].composer = req.body.composer;
+  songs[n].plays = plays;
+  res.redirect('/songs');
+});
+
+// 詳細表示 (Read)
+app.get("/songs/:number", (req, res) => {
+  const n = findSong(req.params.number);
+  if (n === null) return res.status(404).send('該当する曲がありません');
+  res.render('songs_detail', { number: n, data: songs[n] });
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %></title>
+</head>
+<body>
+  <h2><%= data.title %>の詳細</h2>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>曲名</td><td><%= data.title %></td></tr>
+    <tr><td>作曲者</td><td><%= data.composer %></td></tr>
+    <tr><td>再生回数</td><td><%= data.plays %></td></tr>
+  </table>
+  <p>
+    <a href="/songs/edit/<%= number %>">編集</a>
+    <a href="/songs/delete/<%= number %>" onclick="return confirm('削除しますか？');">削除</a>
+    <a href="/songs">歌の一覧に戻る</a>
+  </p>
+</body>
+</html>

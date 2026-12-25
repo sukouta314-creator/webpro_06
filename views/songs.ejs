@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>歌の一覧</title>
+</head>
+<body>
+  <h2>歌の一覧</h2>
+  <table border="1">
+    <tr><th>ID</th><th>曲名</th><th>作曲者</th><th>再生回数</th><th>操作</th></tr>
+    <% data.forEach(function(row, number) { %>
+      <tr>
+        <td><%= row.id %></td>
+        <td><a href="/songs/<%= number %>"><%= row.title %></a></td>
+        <td><%= row.composer %></td>
+        <td><%= row.plays %></td>
+        <td><a href="/songs/delete/<%= number %>" onclick="return confirm('削除しますか？');">削除</a></td>
+      </tr>
+    <% }); %>
+  </table>
+  <p><a href="/songs/create">追加</a></p>
+</body>
+</html>
