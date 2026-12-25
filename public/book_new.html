@@ -9,6 +9,7 @@
   <form action="/book" method="POST">
     <p><label>タイトル <input type="text" name="title" required></label></p>
     <p><label>著者 <input type="text" name="author" required></label></p>
+    <p><label>発行部数 <input type="number" name="circulation" min="0" step="1" required></label></p>
     <input type="submit" value="登録">
   </form>
   <a href="/book">本の一覧に戻る</a>

@@ -9,6 +9,7 @@
   <form action="/book/update/<%= number %>" method="POST">
     <p><label>タイトル <input type="text" name="title" value="<%= data.title %>" required></label></p>
     <p><label>著者 <input type="text" name="author" value="<%= data.author %>" required></label></p>
+    <p><label>発行部数 <input type="number" name="circulation" min="0" step="1" value="<%= data.circulation %>" required></label></p>
     <input type="submit" value="登録">
   </form>
   <a href="/book/<%= number %>">詳細に戻る</a>
