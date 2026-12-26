@@ -6,6 +6,11 @@ app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
 app.use(express.urlencoded({ extended: true }));  // リクエストボディ(req.body)を使うために必要
 
+// ===== ホーム：各システムの一覧ページへのリンク =====
+app.get("/", (req, res) => {
+  res.render('home');
+});
+
 // ===== 本（book）の CRUD（第10回） =====
 // URLの :number は配列番号（0始まり）。表示用の id とは別物。
 // ※ "/book/create" は "/book/:number" より先に書くこと（逆だと create が number と解釈される）
@@ -165,9 +170,9 @@ app.get("/songs/:number", (req, res) => {
 // ===== VTuber（vtuber）の CRUD：book・songs と同じリソース名・ページ遷移 =====
 // name=VTuberの名前, affiliation=所属, subscribers=チャンネル登録者数（架空のサンプル）
 let vtuber = [
-  { id:1, name:"月ノ美兎", affiliation:"にじさんじ", subscribers:1530000 },
-  { id:2, name:"星街すいせい", affiliation:"ホロライブ", subscribers:2940000 },
-  { id:3, name:"花芽すみれ", affiliation:"ぶいすぽっ!", subscribers:755000 },
+  { id:1, name:"星乃ルナ", affiliation:"サンプル事務所A", subscribers:500000 },
+  { id:2, name:"月城ミコ", affiliation:"サンプル事務所B", subscribers:300000 },
+  { id:3, name:"夜桜アオイ", affiliation:"個人", subscribers:100000 },
 ];
 
 function findVtuber(numberStr) {
