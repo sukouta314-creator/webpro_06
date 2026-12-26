@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>VTuberを追加する</title>
+</head>
+<body>
+  <h2>VTuberを追加する</h2>
+  <form action="/vtuber" method="POST">
+    <p><label>VTuber名 <input type="text" name="name" required></label></p>
+    <p><label>所属 <input type="text" name="affiliation" required></label></p>
+    <p><label>チャンネル登録者数 <input type="number" name="subscribers" min="0" step="1" required></label></p>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/vtuber">VTuberの一覧に戻る</a>
+</body>
+</html>

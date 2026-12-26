@@ -6,7 +6,7 @@ app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
 app.use(express.urlencoded({ extended: true }));  // リクエストボディ(req.body)を使うために必要
 
-// ===== 本（book）の CRUD =====
+// ===== 本（book）の CRUD（第10回） =====
 // URLの :number は配列番号（0始まり）。表示用の id とは別物。
 // ※ "/book/create" は "/book/:number" より先に書くこと（逆だと create が number と解釈される）
 let book = [
@@ -30,7 +30,7 @@ let book = [
   { id:18, title:"盾の勇者の成り上がり", author:"アネコユサギ", circulation:550000 },
 ];
 
-// 0以上の整数のチェック（発行部数・再生回数用）。不正なら null
+// 0以上の整数のチェック（発行部数・再生回数・チャンネル登録者数用）。不正なら null
 function parseCount(str) {
   if (typeof str !== "string" || !/^\d+$/.test(str.trim())) return null;
   return Number(str.trim());
@@ -160,6 +160,73 @@ app.get("/songs/:number", (req, res) => {
   const n = findSong(req.params.number);
   if (n === null) return res.status(404).send('該当する曲がありません');
   res.render('songs_detail', { number: n, data: songs[n] });
+});
+
+// ===== VTuber（vtuber）の CRUD：book・songs と同じリソース名・ページ遷移 =====
+// name=VTuberの名前, affiliation=所属, subscribers=チャンネル登録者数（架空のサンプル）
+let vtuber = [
+  { id:1, name:"月ノ美兎", affiliation:"にじさんじ", subscribers:1530000 },
+  { id:2, name:"星街すいせい", affiliation:"ホロライブ", subscribers:2940000 },
+  { id:3, name:"花芽すみれ", affiliation:"ぶいすぽっ!", subscribers:755000 },
+];
+
+function findVtuber(numberStr) {
+  const n = Number(numberStr);
+  if (!Number.isInteger(n) || n < 0 || n >= vtuber.length) return null;
+  return n;
+}
+
+// 一覧 (Read)
+app.get("/vtuber", (req, res) => {
+  res.render('vtuber', { data: vtuber });
+});
+
+// 新規登録フォーム (Create)
+app.get("/vtuber/create", (req, res) => {
+  res.redirect('/public/vtuber_new.html');
+});
+
+// 新規登録処理 (Create)
+app.post("/vtuber", (req, res) => {
+  const id = vtuber.length > 0 ? Math.max(...vtuber.map(s => s.id)) + 1 : 1;
+  const subscribers = parseCount(req.body.subscribers);
+  if (subscribers === null) return res.status(400).send('チャンネル登録者数は0以上の整数で入力してください');
+  vtuber.push({ id: id, name: req.body.name, affiliation: req.body.affiliation, subscribers: subscribers });
+  res.redirect('/vtuber');
+});
+
+// 削除処理 (Delete)
+app.get("/vtuber/delete/:number", (req, res) => {
+  const n = findVtuber(req.params.number);
+  if (n === null) return res.status(404).send('該当するVTuberがありません');
+  vtuber.splice(n, 1);
+  res.redirect('/vtuber');
+});
+
+// 編集フォーム (Update)
+app.get("/vtuber/edit/:number", (req, res) => {
+  const n = findVtuber(req.params.number);
+  if (n === null) return res.status(404).send('該当するVTuberがありません');
+  res.render('vtuber_edit', { number: n, data: vtuber[n] });
+});
+
+// 更新処理 (Update)
+app.post("/vtuber/update/:number", (req, res) => {
+  const n = findVtuber(req.params.number);
+  if (n === null) return res.status(404).send('該当するVTuberがありません');
+  const subscribers = parseCount(req.body.subscribers);
+  if (subscribers === null) return res.status(400).send('チャンネル登録者数は0以上の整数で入力してください');
+  vtuber[n].name = req.body.name;
+  vtuber[n].affiliation = req.body.affiliation;
+  vtuber[n].subscribers = subscribers;
+  res.redirect('/vtuber');
+});
+
+// 詳細表示 (Read)
+app.get("/vtuber/:number", (req, res) => {
+  const n = findVtuber(req.params.number);
+  if (n === null) return res.status(404).send('該当するVTuberがありません');
+  res.render('vtuber_detail', { number: n, data: vtuber[n] });
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

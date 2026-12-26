@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>VTuber名</td><td><%= data.name %></td></tr>
+    <tr><td>所属</td><td><%= data.affiliation %></td></tr>
+    <tr><td>チャンネル登録者数</td><td><%= data.subscribers %></td></tr>
+  </table>
+  <p>
+    <a href="/vtuber/edit/<%= number %>">編集</a>
+    <a href="/vtuber/delete/<%= number %>" onclick="return confirm('削除しますか？');">削除</a>
+    <a href="/vtuber">VTuberの一覧に戻る</a>
+  </p>
+</body>
+</html>

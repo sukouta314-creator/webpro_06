@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>VTuberの一覧</title>
+</head>
+<body>
+  <h2>VTuberの一覧</h2>
+  <table border="1">
+    <tr><th>ID</th><th>VTuber名</th><th>所属</th><th>チャンネル登録者数</th><th>操作</th></tr>
+    <% data.forEach(function(row, number) { %>
+      <tr>
+        <td><%= row.id %></td>
+        <td><a href="/vtuber/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.affiliation %></td>
+        <td><%= row.subscribers %></td>
+        <td><a href="/vtuber/delete/<%= number %>" onclick="return confirm('削除しますか？');">削除</a></td>
+      </tr>
+    <% }); %>
+  </table>
+  <p><a href="/vtuber/create">追加</a></p>
+</body>
+</html>
