@@ -23,10 +23,9 @@ Express のサーバ（`app9.js`）が EJS のテンプレートで HTML を作�
 
 ```js
 let vtuber = [
-  { id: 1, name: "星乃ルナ", affiliation: "サンプル事務所A", subscribers: 500000 },
-  { id: 2, name: "月城ミコ", affiliation: "サンプル事務所B", subscribers: 300000 },
-  { id: 3, name: "夜桜アオイ", affiliation: "個人", subscribers: 100000 },
-  // （初期データは3件．名前・所属・登録者数はすべて架空のサンプルの値）
+  { id:1, name:"月ノ美兎", affiliation:"にじさんじ", subscribers:1530000 },
+  { id:2, name:"星街すいせい", affiliation:"ホロライブ", subscribers:2940000 },
+  { id:3, name:"花芽すみれ", affiliation:"ぶいすぽっ!", subscribers:755000 },
 ];
 ```
 

@@ -170,9 +170,9 @@ app.get("/songs/:number", (req, res) => {
 // ===== VTuber（vtuber）の CRUD：book・songs と同じリソース名・ページ遷移 =====
 // name=VTuberの名前, affiliation=所属, subscribers=チャンネル登録者数（架空のサンプル）
 let vtuber = [
-  { id:1, name:"星乃ルナ", affiliation:"サンプル事務所A", subscribers:500000 },
-  { id:2, name:"月城ミコ", affiliation:"サンプル事務所B", subscribers:300000 },
-  { id:3, name:"夜桜アオイ", affiliation:"個人", subscribers:100000 },
+  { id:1, name:"月ノ美兎", affiliation:"にじさんじ", subscribers:1530000 },
+  { id:2, name:"星街すいせい", affiliation:"ホロライブ", subscribers:2940000 },
+  { id:3, name:"花芽すみれ", affiliation:"ぶいすぽっ!", subscribers:755000 },
 ];
 
 function findVtuber(numberStr) {

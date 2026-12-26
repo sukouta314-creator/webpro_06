@@ -23,10 +23,24 @@ Express のサーバ（`app9.js`）が EJS のテンプレートで HTML を作�
 
 ```js
 let book = [
-  { id: 1, title: "無職転生", author: "理不尽な孫の手", circulation: 1000000 },
-  { id: 2, title: "転生したらスライムだった件", author: "伏瀬＆みっつばー", circulation: 2000000 },
-  { id: 3, title: "この素晴らしい世界に祝福を", author: "三嶋くろね", circulation: 1500000 },
-  // ...（初期データは18冊．発行部数は動作確認用の仮の数字）
+  { id:1, title:"無職転生", author:"理不尽な孫の手", circulation:1800000 },
+  { id:2, title:"転生したらスライムだった件", author:"伏瀬＆みっつばー", circulation:62000000 },
+  { id:3, title:"この素晴らしい世界に祝福を", author:"三嶋くろね", circulation:10000000 },
+  { id:4, title:"Re:ゼロから始める異世界生活", author:"鼠色猫", circulation:16000000 },
+  { id:5, title:"幼女戦記", author:"カルロ・ゼン", circulation:12000000 },
+  { id:6, title:"オーバーロード", author:"丸山くがね", circulation:14000000 },
+  { id:7, title:"魔法科高校の劣等生", author:"佐島勤", circulation:30000000 },
+  { id:8, title:"ソードアート・オンライン(SAO)", author:"川原礫", circulation:30000000 },
+  { id:9, title:"痛いのは嫌なので防御力に極振りしたいと思います。", author:"夕蜜柑", circulation:3000000 },
+  { id:10, title:"ようこそ実力至上主義の教室へ", author:"衣笠彰梧", circulation:12100000 },
+  { id:11, title:"くま クマ 熊 ベアー", author:"くまなの", circulation:3200000 },
+  { id:12, title:"陰の実力者になりたくて！", author:"逢沢大介", circulation:8000000 },
+  { id:13, title:"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…", author:"山口悟", circulation:6000000 },
+  { id:14, title:"ありふれた職業で世界最強", author:"白米良", circulation:6000000 },
+  { id:15, title:"ダンジョンに出会いを求めるのは間違っているだろうか", author:"大森藤ノ", circulation:20000000 },
+  { id:16, title:"この勇者が俺TUEEEくせに慎重すぎる", author:"土日月", circulation:1000000 },
+  { id:17, title:"転生した大聖女は、聖女であることをひた隠す", author:"十夜", circulation:5000000 },
+  { id:18, title:"盾の勇者の成り上がり", author:"アネコユサギ", circulation:13000000 },
 ];
 ```
 

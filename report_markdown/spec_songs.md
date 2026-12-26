@@ -23,10 +23,9 @@ Express のサーバ（`app9.js`）が EJS のテンプレートで HTML を作�
 
 ```js
 let songs = [
-  { id: 1, title: "メルト", composer: "ryo", plays: 5000000 },
-  { id: 2, title: "unravel", composer: "出羽良彰", plays: 3000000 },
-  { id: 3, title: "Sugar", composer: "Adam Levine", plays: 4000000 },
-  // （初期データは3曲．作曲者と再生回数は動作確認用のサンプルの値（実際の情報とは限らない））
+  { id:1, title:"メルト", composer:"ryo", plays:34550000 },
+  { id:2, title:"KING", composer:"Kanaria", plays:100000000 },
+  { id:3, title:"アスノヨゾラ哨戒班", composer:"Orengestar", plays:72060000 },
 ];
 ```
 
