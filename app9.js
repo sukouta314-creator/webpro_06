@@ -11,28 +11,28 @@ app.get("/", (req, res) => {
   res.render('home');
 });
 
-// ===== 本（book）の CRUD（第10回） =====
+// ===== 本（book）の CRUD =====
 // URLの :number は配列番号（0始まり）。表示用の id とは別物。
 // ※ "/book/create" は "/book/:number" より先に書くこと（逆だと create が number と解釈される）
 let book = [
-  { id:1, title:"無職転生", author:"理不尽な孫の手", circulation:1000000 },
-  { id:2, title:"転生したらスライムだった件", author:"伏瀬＆みっつばー", circulation:2000000 },
-  { id:3, title:"この素晴らしい世界に祝福を", author:"三嶋くろね", circulation:1500000 },
-  { id:4, title:"Re:ゼロから始める異世界生活", author:"鼠色猫", circulation:1200000 },
-  { id:5, title:"幼女戦記", author:"カルロ・ゼン", circulation:800000 },
-  { id:6, title:"オーバーロード", author:"丸山くがね", circulation:900000 },
-  { id:7, title:"魔法科高校の劣等生", author:"佐島勤", circulation:1100000 },
-  { id:8, title:"ソードアート・オンライン(SAO)", author:"川原礫", circulation:2500000 },
-  { id:9, title:"痛いのは嫌なので防御力に極振りしたいと思います。", author:"夕蜜柑", circulation:600000 },
-  { id:10, title:"ようこそ実力至上主義の教室へ", author:"衣笠彰梧", circulation:700000 },
-  { id:11, title:"くま クマ 熊 ベアー", author:"くまなの", circulation:500000 },
-  { id:12, title:"陰の実力者になりたくて！", author:"逢沢大介", circulation:400000 },
-  { id:13, title:"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…", author:"山口悟", circulation:300000 },
-  { id:14, title:"ありふれた職業で世界最強", author:"白米良", circulation:450000 },
-  { id:15, title:"ダンジョンに出会いを求めるのは間違っているだろうか", author:"大森藤ノ", circulation:1300000 },
-  { id:16, title:"この勇者が俺TUEEEくせに慎重すぎる", author:"土日月", circulation:350000 },
-  { id:17, title:"転生した大聖女は、聖女であることをひた隠す", author:"十夜", circulation:250000 },
-  { id:18, title:"盾の勇者の成り上がり", author:"アネコユサギ", circulation:550000 },
+  { id:1, title:"無職転生", author:"理不尽な孫の手", circulation:1800000 },
+  { id:2, title:"転生したらスライムだった件", author:"伏瀬＆みっつばー", circulation:62000000 },
+  { id:3, title:"この素晴らしい世界に祝福を", author:"三嶋くろね", circulation:10000000 },
+  { id:4, title:"Re:ゼロから始める異世界生活", author:"鼠色猫", circulation:16000000 },
+  { id:5, title:"幼女戦記", author:"カルロ・ゼン", circulation:12000000 },
+  { id:6, title:"オーバーロード", author:"丸山くがね", circulation:14000000 },
+  { id:7, title:"魔法科高校の劣等生", author:"佐島勤", circulation:30000000 },
+  { id:8, title:"ソードアート・オンライン(SAO)", author:"川原礫", circulation:30000000 },
+  { id:9, title:"痛いのは嫌なので防御力に極振りしたいと思います。", author:"夕蜜柑", circulation:3000000 },
+  { id:10, title:"ようこそ実力至上主義の教室へ", author:"衣笠彰梧", circulation:12100000 },
+  { id:11, title:"くま クマ 熊 ベアー", author:"くまなの", circulation:3200000 },
+  { id:12, title:"陰の実力者になりたくて！", author:"逢沢大介", circulation:8000000 },
+  { id:13, title:"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…", author:"山口悟", circulation:6000000 },
+  { id:14, title:"ありふれた職業で世界最強", author:"白米良", circulation:6000000 },
+  { id:15, title:"ダンジョンに出会いを求めるのは間違っているだろうか", author:"大森藤ノ", circulation:20000000 },
+  { id:16, title:"この勇者が俺TUEEEくせに慎重すぎる", author:"土日月", circulation:1000000 },
+  { id:17, title:"転生した大聖女は、聖女であることをひた隠す", author:"十夜", circulation:5000000 },
+  { id:18, title:"盾の勇者の成り上がり", author:"アネコユサギ", circulation:13000000 },
 ];
 
 // 0以上の整数のチェック（発行部数・再生回数・チャンネル登録者数用）。不正なら null
@@ -103,9 +103,9 @@ app.get("/book/:number", (req, res) => {
 // ===== 歌（songs）の CRUD：book と同じリソース名・ページ遷移 =====
 // title=曲名, composer=作曲者, plays=再生回数（サンプルの値）
 let songs = [
-  { id:1, title:"メルト", composer:"ryo", plays:5000000 },
-  { id:2, title:"unravel", composer:"出羽良彰", plays:3000000 },
-  { id:3, title:"Sugar", composer:"Adam Levine", plays:4000000 },
+  { id:1, title:"メルト", composer:"ryo", plays:34550000 },
+  { id:2, title:"KING", composer:"Kanaria", plays:100000000 },
+  { id:3, title:"アスノヨゾラ哨戒班", composer:"Orengestar", plays:72060000 },
 ];
 
 function findSong(numberStr) {
